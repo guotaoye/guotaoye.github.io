@@ -15,6 +15,7 @@ main{min-width:0}.panel[hidden]{display:none!important}.panel h2{font:500 31px/1
 @media(max-width:580px){.site-header{position:static}.header-inner{flex-wrap:wrap}.menu-toggle{display:block}.nav{display:none;flex-basis:100%;padding:9px 0 4px;flex-wrap:wrap;gap:15px 20px}.nav.open{display:flex}.layout{display:block;padding:30px 23px 42px}.profile{position:static;display:grid;grid-template-columns:92px 1fr;gap:0 18px;align-items:center;margin-bottom:36px;padding-bottom:25px;border-bottom:1px solid var(--line)}.portrait{grid-row:1/3;width:92px;margin:0;font-size:34px;border-radius:4px}.portrait:after{left:13px;right:13px;bottom:16px}.profile h1{font-size:29px;margin:0 0 7px;align-self:end}.profile-sub{font-size:14px;align-self:start}.profile-links{grid-column:1/-1;display:flex;flex-direction:row;flex-wrap:wrap;margin-top:17px;padding:0;border:0;gap:11px 20px}.profile-links a{font-size:13px}.panel h2{font-size:29px;margin-bottom:18px}.intro{font-size:16px}.section{padding-top:24px;margin-top:29px}.pub-title{font-size:19px}.site-footer{flex-direction:column;gap:4px}.cv-header h2{font-size:25px}.print-btn{font-size:13px;padding:7px 10px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 @media print{body{font:12pt/1.4 Georgia,serif;color:#000}.site-header,.profile,.site-footer,.print-btn,.subtle-link{display:none!important}.layout{display:block;margin:0;padding:0;max-width:none}main .panel{display:none!important}main #cv{display:block!important}.panel h2{font-size:22pt}.section{margin-top:18px;padding-top:14px;break-inside:auto}.pub,.timeline-item,.list li{break-inside:avoid}.interest-list li{border:none;padding:0;background:none;color:#000;margin-right:8px}.interest-list li:not(:last-child):after{content:";"}.pub-journal,.pub-meta,.date,.project-meta,.cv-ident{color:#000}.publication-link{overflow-wrap:anywhere}a{color:#000}.timeline-item{grid-template-columns:120px 1fr}}
+.portrait img{display:block;width:100%;height:100%;object-fit:cover;object-position:center 28%;position:absolute;inset:0}.portrait img[hidden]{display:none}.portrait.has-photo{aspect-ratio:4/5;background:#eee}.portrait.has-photo:after{display:none}@media(max-width:580px){.portrait.has-photo{aspect-ratio:1}}
 </style>
 </head>
 <body>
@@ -26,11 +27,12 @@ main{min-width:0}.panel[hidden]{display:none!important}.panel h2{font:500 31px/1
 </nav></div></header>
 <div class="layout">
 <aside class="profile" aria-label="Profile">
-<div class="portrait" aria-hidden="true">GY</div>
+<div class="portrait" id="profile-portrait"><span id="portrait-fallback" aria-hidden="true">GY</span><img id="portrait-image" alt="Portrait of Guotao Ye" width="1122" height="1402" hidden></div>
 <h1>Guotao Ye</h1>
 <p class="profile-sub"><strong>PhD Candidate</strong><br>Xi’an Jiaotong University<br>Xi’an, China</p>
 <div class="profile-links">
 <a href="mailto:guotaoye@stu.xjtu.edu.cn"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m4 7 8 6 8-6"/></svg> Email</a>
+<a href="https://scholar.google.com/citations?user=VUZ3i8MAAAAJ&amp;hl=zh-CN" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m2 9 10-6 10 6-10 6zM6 12v5c3 3 9 3 12 0v-5M22 9v7"/></svg> Google Scholar</a>
 <a href="#cv"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h8l4 4v14H6zM14 3v5h4M9 12h6M9 16h6"/></svg> Curriculum vitae</a>
 </div>
 </aside>
@@ -66,6 +68,10 @@ main{min-width:0}.panel[hidden]{display:none!important}.panel h2{font:500 31px/1
 </div>
 <footer class="site-footer"><span>© 2026 Guotao Ye</span><span>Last updated: December 2026</span></footer>
 <script>
+const portraitImage=document.getElementById("portrait-image");
+portraitImage.addEventListener("load",()=>{portraitImage.hidden=false;document.getElementById("portrait-fallback").hidden=true;document.getElementById("profile-portrait").classList.add("has-photo")});
+portraitImage.addEventListener("error",()=>{portraitImage.hidden=true});
+portraitImage.src="叶国涛.webp";
 const pubs=[
 {journal:"Journal of Marketing Management",year:"2026",title:"Easy listing, hard selling? How AI-source disclosure in second-hand product descriptions shapes purchase intention.",authors:"Wang, J., Ru, W., & <strong>Ye, G.</strong> (corresponding author)",details:"1–25",url:"https://doi.org/10.1080/0267257X.2026.2760826"},
 {journal:"Journal of Product & Brand Management",year:"2025",title:"Not a human, not for green? The effectiveness of virtual influencers endorsing green products.",authors:"Wang, J., <strong>Ye, G.</strong>, & Yang, J.",details:"34(4), 468–485",url:"https://doi.org/10.1108/JPBM-04-2024-5105"},
