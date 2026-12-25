@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="description" content="Guotao Ye is a PhD candidate at Xi’an Jiaotong University studying digital marketing, healthful consumption, and retailing and promotion.">
 <title>Guotao Ye — Academic Homepage</title>
+<link rel="preload" as="image" href="profile.jpg" fetchpriority="high">
 <style>
 :root{color-scheme:light;--ink:#22292d;--muted:#566167;--accent:#305d68;--line:#dce3e5;--surface:#f5f8f8;--white:#fff;--serif:Georgia,"Times New Roman",serif;--sans:-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif}
 *{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:84px}body{margin:0;background:var(--white);color:var(--ink);font:16px/1.7 var(--sans);-webkit-font-smoothing:antialiased}a{color:var(--accent);text-decoration-thickness:1px;text-underline-offset:.21em}a:hover{color:#143c45}button,a{-webkit-tap-highlight-color:transparent}button:focus-visible,a:focus-visible{outline:2px solid var(--accent);outline-offset:4px;border-radius:2px}
@@ -27,7 +28,7 @@ main{min-width:0}.panel[hidden]{display:none!important}.panel h2{font:500 31px/1
 </nav></div></header>
 <div class="layout">
 <aside class="profile" aria-label="Profile">
-<div class="portrait" id="profile-portrait"><span id="portrait-fallback" aria-hidden="true">GY</span><img id="portrait-image" alt="Portrait of Guotao Ye" width="1122" height="1402" hidden></div>
+<div class="portrait" id="profile-portrait"><span id="portrait-fallback" aria-hidden="true">GY</span><img id="portrait-image" alt="Portrait of Guotao Ye" width="520" height="650" fetchpriority="high" hidden></div>
 <h1>Guotao Ye</h1>
 <p class="profile-sub"><strong>PhD Candidate</strong><br>Xi’an Jiaotong University<br>Xi’an, China</p>
 <div class="profile-links">
@@ -71,7 +72,7 @@ main{min-width:0}.panel[hidden]{display:none!important}.panel h2{font:500 31px/1
 const portraitImage=document.getElementById("portrait-image");
 portraitImage.addEventListener("load",()=>{portraitImage.hidden=false;document.getElementById("portrait-fallback").hidden=true;document.getElementById("profile-portrait").classList.add("has-photo")});
 portraitImage.addEventListener("error",()=>{portraitImage.hidden=true});
-portraitImage.src="叶国涛.JPG";
+portraitImage.src="profile.jpg";
 const pubs=[
 {journal:"Journal of Marketing Management",year:"2026",title:"Easy listing, hard selling? How AI-source disclosure in second-hand product descriptions shapes purchase intention.",authors:"Wang, J., Ru, W., & <strong>Ye, G.</strong> (corresponding author)",details:"1–25",url:"https://doi.org/10.1080/0267257X.2026.2760826"},
 {journal:"Journal of Product & Brand Management",year:"2025",title:"Not a human, not for green? The effectiveness of virtual influencers endorsing green products.",authors:"Wang, J., <strong>Ye, G.</strong>, & Yang, J.",details:"34(4), 468–485",url:"https://doi.org/10.1108/JPBM-04-2024-5105"},
